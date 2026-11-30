@@ -579,3 +579,40 @@ The BintangAPI [homepage](https://bintangapi.my.id/) states that the service pac
 All 35 `review-required` records remain gated. All 77 records remain `documented-not-live-verified`. Zero provider routes are registered. No catalogue, legacy record, implementation, route, parameter contract, or permission status was changed in this pass.
 
 This pass used static repository reads and public documentation/source-asset retrieval only. No live upstream API requests, documentation Execute actions, endpoint execution, user-content submissions, active probing, fuzzing, tests, or builds were performed.
+
+
+## Follow-up static file-control and gateway transport review — 2026-11-30
+
+The latest `main` HEAD at the start of this review was [`61675cdbdae1db0ac1310f8fc6641763030cc2fb`](https://github.com/Hanzet22/hypergaruda-API/commit/61675cdbdae1db0ac1310f8fc6641763030cc2fb). The README, active and legacy catalogues, this audit, Phase 06–08 notes, Playground, Gateway Registry, Validation, Types, Runtime, Provider Mapping, Fetch Adapter, and provider mapping template were reread from `main`.
+
+### Static documentation-client behavior for the file parameter
+
+The active catalogue's Uguu record is `uploader-uguu-77`: `POST /api/uploader/uguu`, with one `file` parameter of source type `file`. Its policy remains `review-required`, with the existing reason that upload is disabled until gateway-side file type, size, and storage controls exist.
+
+Two public documentation assets were retrieved as static text only:
+
+- [Parameter form renderer](https://bintangapi.my.id/api/assets/85444744script.js)
+- [Execute handler](https://bintangapi.my.id/api/assets/37238647script.js)
+
+The form renderer displays a file input and the UI label “Pilih file (semua format)” for a `file` parameter. The Execute handler appends a selected `file` or `image` input to a `FormData` object. For a `POST` operation it assigns that form data as the request body when a parameter/file was supplied; for `GET`, it adds only non-file/non-image values to the query string. This describes the documentation page's client-side request construction only. The UI label “semua format” is not proof that the provider accepts every format, and it does not establish MIME rules, file-size limits, authentication, response schema, storage behavior, or availability.
+
+The documentation page's current browser-readable extraction exposed its introduction and published base URL but not the embedded endpoint tree. Accordingly, the 27 November raw-tree comparison remains the latest complete 77-record comparison; this pass does not claim a new full-tree comparison.
+
+### Gateway compatibility gap
+
+The current HyperGaruda implementation cannot represent the documented file-input shape:
+
+- `GatewayRequest.params` and `ProviderCall.params` accept only primitive string/number/boolean values.
+- `validateRequest()` rejects arrays, objects, and non-primitive parameter values.
+- `FetchProviderAdapter.execute()` serializes every supplied parameter into the URL query string and does not construct a request body.
+- The local `assets/playground.js` renderer creates text inputs or select controls; it does not render a file input. Its simulation remains local-only.
+
+The catalogue's Uguu record is therefore not merely missing provider-specific limits: the current Phase 07/08 transport contracts have no binary/multipart representation for this documented file parameter. This is an implementation compatibility finding, not evidence that the upstream route accepts or rejects a particular upload. No Gateway, adapter, Playground, or catalogue code was changed.
+
+### Required evidence before any upload integration
+
+A future reviewed upload contract still needs authoritative provider documentation for accepted media/file types, size limits, request encoding, authentication requirements, response structure, and any storage/retention conditions, plus explicit written permission. Until then, Uguu remains `review-required`; no file was selected or submitted and no Execute action was invoked.
+
+No endpoint IDs, titles, methods, paths, descriptions, parameters, provenance values, legacy records, or review policies were changed. All 35 `review-required` restrictions remain preserved, permission remains `pending-confirmation`, and zero provider routes are registered.
+
+This pass used static GitHub reads and static public documentation/source-asset retrieval only. No live upstream API requests, documentation Execute actions, endpoint execution, user-content submissions, active probing, fuzzing, tests, or builds were run.
