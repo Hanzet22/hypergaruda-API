@@ -616,3 +616,42 @@ A future reviewed upload contract still needs authoritative provider documentati
 No endpoint IDs, titles, methods, paths, descriptions, parameters, provenance values, legacy records, or review policies were changed. All 35 `review-required` restrictions remain preserved, permission remains `pending-confirmation`, and zero provider routes are registered.
 
 This pass used static GitHub reads and static public documentation/source-asset retrieval only. No live upstream API requests, documentation Execute actions, endpoint execution, user-content submissions, active probing, fuzzing, tests, or builds were run.
+
+
+## Follow-up fresh raw-tree and mapping-guard reconciliation — 2026-12-01
+
+The latest `main` HEAD at the start of this pass was [`367e9193401656b970f86b636e7becc39061f284`](https://github.com/Hanzet22/hypergaruda-API/commit/367e9193401656b970f86b636e7becc39061f284). The README, active and legacy catalogues, this audit, Phase 06–08 notes, Gateway Registry, Validation, Types, Runtime, `packages/providers/src/mapping.ts`, Fetch Adapter, provider mapping template, and local Playground were reread from `main`.
+
+### Fresh full public-tree reconciliation
+
+A fresh static retrieval of the [BintangAPI API documentation](https://bintangapi.my.id/api/) returned raw HTML containing `window.__RAW_TREE`. The JSON object was extracted and parsed as data only; no page JavaScript was executed and no endpoint URL was requested. The tree contains 77 endpoint records in 13 category folders.
+
+The 77 source records were matched against the active catalogue by title, method, and exact route, then compared for category folder, endpoint description, parameter count, and each represented parameter field (`name`, `type`, `options`, `placeholder`, and parameter-level `description`). **All 77 records matched; no source-to-catalogue field mismatch was found.**
+
+- The source tree and active catalogue each still contain **33 empty endpoint descriptions**. The affected records remain the same set documented above; no description was filled from a title, category, third-party service, or inferred behavior. The count is 33, not 32.
+- The source contains **76 parameters**: 66 `string`, 9 `select`, and 1 `file`; 10 non-empty parameter descriptions, 9 option lists, 4 non-empty placeholders, and 67 non-empty `default_value` examples.
+- The active catalogue matches the represented parameter metadata. `default_value` remains excluded from the request contract because the public documentation assets use it as a form/snippet example or fallback, not as evidence of a server-side default.
+- The current embedded parameter objects still do not declare a `required` field. The current form-renderer asset contains no `required` token; the previously recorded visual asterisk remains presentation-only and does not establish server-side requiredness.
+- The documentation still publishes two AI PPT records with distinct source IDs, descriptions, and parameters (`prompt` and `job`) but the same `GET /api/aitools/ai-ppt` method/path. AI PPT is described as generating presentation structure from a prompt; PPT JOB is described as checking a presentation-generation request status. The source does not clarify whether the route is intentionally multiplexed or incorrectly duplicated. Preserve both local IDs and all route semantics.
+
+Current documentation assets were read statically only: [category renderer](https://bintangapi.my.id/api/assets/86124835script.js), [snippet generator](https://bintangapi.my.id/api/assets/94407567script.js), [parameter form renderer](https://bintangapi.my.id/api/assets/85444744script.js), and [Execute handler](https://bintangapi.my.id/api/assets/37238647script.js). The `group` value remains visual grouping; the Execute handler was not invoked.
+
+### Additional route-collision guard review
+
+The active catalogue still has 76 unique method + path tuples for 77 records, with only the AI PPT / PPT JOB collision. The legacy catalogue still has 74 unique method + route-prefix tuples and no within-file collision. Cross-snapshot route-prefix comparison remains 71 shared, 5 active-only, and 3 legacy-only routes; these are separate historical inventories, not a runtime registration set.
+
+Both implementation approval/registration layers currently enforce endpoint-ID uniqueness but do not enforce an exact duplicate `(providerId, method, providerPath)` tuple:
+- [`packages/gateway/src/registry.ts`](../packages/gateway/src/registry.ts) keys registered routes by endpoint ID.
+- [`packages/providers/src/mapping.ts`](../packages/providers/src/mapping.ts) checks endpoint mapping IDs for uniqueness but does not reject duplicate method/path mappings within a provider manifest.
+
+This is a confirmed guard gap, not evidence that any provider route is currently registered or that the AI PPT route should be split. No implementation change is made: the provider has not clarified the collision semantics, the registry has zero configured routes, and no provider permission is recorded. Any future guard should define path normalization explicitly rather than silently assuming that trailing-slash or case variants are equivalent.
+
+### Provenance, permission, and status retained
+
+Each active record continues to identify BintangAPI as its documentation source and carries a shared `provenanceRef` to the snapshot-level provenance object. BintangAPI publicly attributes its collection to StarLabs and publishes `https://bintangapi.my.id/api` as its base URL; these are publisher claims/documentation facts, not endpoint-specific runtime-host confirmation. The confirmed runtime host remains unknown, endpoint-specific runtime evidence remains unrecorded, and permission remains `pending-confirmation` with no recorded written evidence. The homepage statements are documented at the [BintangAPI homepage](https://bintangapi.my.id/).
+
+All 35 `review-required` records remain gated, all 77 records remain `documented-not-live-verified`, and zero provider routes are registered. The Uguu file parameter remains outside the primitive-only Gateway request contract; no upload limits, MIME rules, authentication, response schema, or provider acceptance were inferred.
+
+No catalogue, legacy record, README, Phase 06–08 document, route, parameter, review policy, or implementation file was changed in this pass. Only this audit entry records the fresh evidence and the additional mapping-guard observation.
+
+This pass used static GitHub reads, static public HTML/asset retrieval, and repository-history inspection only. No live upstream API requests, documentation Execute actions, endpoint execution, user-content submissions, active probing, fuzzing, tests, or builds were performed.
