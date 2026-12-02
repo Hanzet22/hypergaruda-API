@@ -655,3 +655,30 @@ All 35 `review-required` records remain gated, all 77 records remain `documented
 No catalogue, legacy record, README, Phase 06–08 document, route, parameter, review policy, or implementation file was changed in this pass. Only this audit entry records the fresh evidence and the additional mapping-guard observation.
 
 This pass used static GitHub reads, static public HTML/asset retrieval, and repository-history inspection only. No live upstream API requests, documentation Execute actions, endpoint execution, user-content submissions, active probing, fuzzing, tests, or builds were performed.
+
+## Follow-up AI PPT source-detail clarification — 2026-12-02
+
+A fresh static retrieval of the current [BintangAPI API documentation](https://bintangapi.my.id/api/) returned its embedded `window.__RAW_TREE`. The JSON was parsed as data only. The current tree still contains 77 endpoint records. A field-by-field comparison against `data/endpoints.json` matched all 77 records by category, title, method, and exact path; endpoint descriptions and parameter names, types, options, placeholders, and parameter-level descriptions had no differences. The current source still has 33 empty endpoint descriptions. No catalogue values were changed.
+
+### Exact public-source records for the AI PPT collision
+
+The embedded source distinguishes the two records as follows:
+
+| Source field | AI PPT | PPT JOB |
+| --- | --- | --- |
+| Source record ID | `-P52B3udPIwq2udquL3L` | `-P52BW4mIavsE5RTAUqM` |
+| Display name | `AI PPT` | `PPT JOB` |
+| Method | `GET` | `GET` |
+| Relative path | `aitools/ai-ppt` | `aitools/ai-ppt` |
+| Description | `AI PPT Generator API adalah layanan REST API cerdas yang mengubah teks prompt menjadi struktur presentasi profesional secara otomatis.` | `pengecek status untuk setiap request pembuatan presentasi.` |
+| Parameter | `prompt` (string) | `job` (string) |
+| Placeholder | empty | `bintangapi_xxxxxx` |
+| Display group | `ai ppt` | `ai ppt` |
+
+The source's [Execute handler](https://bintangapi.my.id/api/assets/37238647script.js) was read as static text only. It constructs a request URL from the selected record and, for GET records, appends non-empty parameter values as query parameters. This establishes how the documentation UI assembles its two example requests. It does **not** establish how the server dispatches the shared path, whether the two query shapes are intentionally multiplexed, whether either parameter is required, what a job identifier's accepted format is, or what response/status values are returned. The placeholder `bintangapi_xxxxxx` is UI metadata, not a validated identifier contract.
+
+The BintangAPI site map exposes the single API documentation page and its shared UI assets, not separate endpoint-detail pages. Targeted public searches for the exact route/record names and repository-history searches for `ai-ppt` did not locate independent endpoint-level documentation, an issue, a pull request, or provider clarification. The BintangAPI homepage continues to describe the service as a wrapper around scraper code used internally at StarLabs; that remains the publisher's attribution claim, not runtime-host or permission evidence ([homepage](https://bintangapi.my.id/), [API documentation](https://bintangapi.my.id/api/)).
+
+**Conclusion:** the authoritative public source confirms two separately labelled operations and their distinct query parameter names, but still publishes the same `GET /api/aitools/ai-ppt` path for both. The route collision therefore remains unresolved. Preserve both local endpoint IDs, names, method, path, and parameter metadata. Do not merge, rename, delete, split, or register either route without written provider clarification. No request was sent and the Execute handler was not invoked.
+
+No descriptions, requiredness, response schemas, authentication, runtime hosts, provider availability, or permission were inferred. All 35 `review-required` records remain gated; permission remains `pending-confirmation`; zero provider routes are registered. No tests or builds were run.
